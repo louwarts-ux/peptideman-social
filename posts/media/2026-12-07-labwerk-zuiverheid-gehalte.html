@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><title>Labwerk gehalte van een peptide</title>
+<style>
+:root{--bg:#0B0B0D;--gold:#C9A227;--text:#B7B1A3;--light:#F5F2EA;--surface:#141417;--border:#3A3A42}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1000px;height:1500px;background:var(--bg)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);position:relative;overflow:hidden}
+.tag{position:absolute;top:96px;left:80px;font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{position:absolute;top:150px;left:80px;right:80px;font-size:104px;line-height:1.02;color:var(--light);font-weight:800;letter-spacing:-.03em}
+.lead{position:absolute;top:384px;left:80px;right:80px;font-size:44px;line-height:1.15;color:var(--light);font-weight:600}
+.lead span{color:var(--gold)}
+.card{position:absolute;top:520px;left:80px;right:80px;background:var(--surface);border:2px solid var(--gold);border-radius:8px;padding:30px 36px}
+.card .k{font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.card .n{font-size:40px;font-weight:800;color:var(--light);margin-top:8px;line-height:1.1}
+.bar{display:flex;height:64px;margin-top:22px;border-radius:8px;overflow:hidden}
+.bar div{height:100%}
+.row{display:flex;align-items:center;gap:16px;margin-top:16px;font-size:32px;line-height:1.1;color:var(--light)}
+.sw{width:28px;height:28px;border-radius:6px;flex:none}
+.row b{margin-left:auto;color:var(--gold);font-weight:800}
+.big{position:absolute;top:950px;left:80px;right:80px;background:var(--surface);border:2px solid var(--border);border-radius:8px;padding:30px 36px;font-size:30px;line-height:1.4}
+.big b{color:var(--light)}
+.src{position:absolute;left:80px;right:80px;top:1252px;font-size:26px;line-height:1.4}
+.foot{position:absolute;left:80px;right:80px;bottom:64px;display:flex;align-items:center;gap:16px;font-size:24px}
+.logo{width:44px;height:44px;border-radius:8px;background:var(--gold);color:var(--bg);font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center}
+.foot .url{margin-left:auto;color:var(--gold)}
+</style></head><body>
+<div class="tag">Labwerk · Bibliotheek</div>
+<h1>Gehalte van een peptide</h1>
+<div class="lead">Niet het hele poeder in een flacon is <span>peptide</span>.</div>
+<div class="card">
+<div class="k">Voorbeeld met verzonnen getallen</div>
+<div class="n">100 mg poeder</div>
+<div class="bar"><div style="width:80%;background:#C9A227"></div><div style="width:12%;background:#B7B1A3"></div><div style="width:8%;background:#5A5A66"></div></div>
+<div class="row"><span class="sw" style="background:#C9A227"></span>Peptide<b>80 mg</b></div>
+<div class="row"><span class="sw" style="background:#B7B1A3"></span>Water<b>12 mg</b></div>
+<div class="row"><span class="sw" style="background:#5A5A66"></span>Tegenion<b>8 mg</b></div>
+</div>
+<div class="big"><b>Gehalte:</b> 80 van de 100 mg is peptide. <b>Zuiverheid:</b> hoeveel van dat peptide de juiste stof is. Beide kunnen kloppen: 99% zuiver, 80% gehalte. (Tegenion: een geladen deeltje dat bij het peptide hoort.)</div>
+<div class="src">Bron: McCarthy et al., Pharm Res 2023 · PubMed 36949371<br>Methodeartikel. Getallen zijn een voorbeeld, geen meting.<br>Uitsluitend voor onderzoek.</div>
+<div class="foot"><div class="logo">P</div>PeptideMan<span class="url">peptideman.nl</span></div>
+</body></html>
