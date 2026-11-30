@@ -14,6 +14,5 @@ soort-bron: laboratoriumonderzoek naar kwaliteitscontrole van synthetische pepti
 experiment: w50 (analist): fotopost za 08:00 met een vraag aan de kijker om reacties uit te lokken (nu 0 reacties bij 6 posts); meet weergaven, likes, shares en reacties, vergelijk met de avondfoto's.
 
 beeld: posts/media/2026-12-12-labwerk-een-piek.png
-beeld-url: open
-claimcheck: open
-ingepland: 2026-12-12 08:00 (nog te plannen als concept)
+beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-12-labwerk-een-piek.png
+claimcheck: GOED

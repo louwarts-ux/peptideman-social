@@ -17,5 +17,5 @@ hashtags: #cyclischpeptide #peptideonderzoek #biochemie #PeptideMan
 bron: https://pubmed.ncbi.nlm.nih.gov/18305355/ (Kunze B et al. J Antibiot (Tokyo) 2008;61(1):18-26. Isolatie- en structuuronderzoek met 2D NMR aan 24-ledige cyclische hexapeptiden uit Chondromyces pediculatus; geen dier- of mensstudie. Alleen herkomst en structuur gebruikt, geen biologische effecten.)
 
 beeld: posts/media/2026-12-08-weetje-cyclisch-peptide.png
-beeld-url: open
-claimcheck: open
+beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-08-weetje-cyclisch-peptide.png
+claimcheck: GOED

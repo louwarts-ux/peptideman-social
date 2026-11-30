@@ -17,5 +17,5 @@ bron: https://pubmed.ncbi.nlm.nih.gov/36949371/ (McCarthy D et al. Pharm Res 202
 soort-bron: methodeartikel, geen studie bij mens, dier of cel. De abstract beschrijft dat de kwaliteit van peptiden met analytische tests wordt beoordeeld (identiteit, zuiverheid en gehalte, "strength"), dat HPLC- en GC-methoden worden gebruikt om peptidegehalte en onreinheden te bepalen, en dat een massabalans-benadering een kwantitatieve waarde toekent aan een bulkmateriaal. Dat water en tegenion naast het peptide in het poeder zitten is algemene uitleg en staat niet in de abstract; het rekenvoorbeeld is verzonnen en geen meting van PeptideMan.
 
 beeld: posts/media/2026-12-07-labwerk-zuiverheid-gehalte.png
-beeld-url: open
-claimcheck: open
+beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-07-labwerk-zuiverheid-gehalte.png
+claimcheck: GOED

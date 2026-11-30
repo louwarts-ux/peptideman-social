@@ -12,5 +12,5 @@ hashtags: #aminozuurvolgorde #massaspectrometrie #peptideonderzoek #labwerk #Pep
 bron: https://pubmed.ncbi.nlm.nih.gov/25667941/ (Medzihradszky KF, Chalkley RJ. Mass Spectrom Rev 2015;34(1). "Lessons in de novo peptide sequencing by tandem mass spectrometry")
 
 beeld: posts/media/2026-12-11-vraag-aminozuurvolgorde.png
-beeld-url: open
-claimcheck: open
+beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-11-vraag-aminozuurvolgorde.png
+claimcheck: GOED

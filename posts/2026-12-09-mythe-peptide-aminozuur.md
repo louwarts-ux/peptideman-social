@@ -16,5 +16,5 @@ hashtags: #peptiden #aminozuren #peptideonderzoek #scheikunde #PeptideMan
 bron: https://pubmed.ncbi.nlm.nih.gov/32965931/ (Protein Structure and Function, Forbes Kaprive J, Merheb E, StatPearls, jan 2026, PubMed 32965931; NCBI Bookshelf NBK562260)
 
 beeld: posts/media/2026-12-09-mythe-peptide-aminozuur.png
-beeld-url: open
-claimcheck: open
+beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-09-mythe-peptide-aminozuur.png
+claimcheck: GOED

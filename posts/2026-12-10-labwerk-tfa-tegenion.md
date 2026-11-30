@@ -16,6 +16,6 @@ hashtags: #TFA #tegenion #peptideonderzoek #labwerk #PeptideMan
 bron: https://pubmed.ncbi.nlm.nih.gov/17031869/ (Andrushchenko VV, Vogel HJ, Prenner EJ. J Pept Sci 2007;13(1). "Optimization of the hydrochloric acid concentration used for trifluoroacetate removal from synthetic peptides")
 
 beeld: posts/media/2026-12-10-labwerk-tfa-tegenion.png
-beeld-url: open
-claimcheck: open
+beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-10-labwerk-tfa-tegenion.png
+claimcheck: GOED
 soort-bron: laboratoriumstudie (chemie, 2007, J Pept Sci), abstract gelezen via Firecrawl op 2026-11-30. Abstract: trifluoroacetaat (TFA) zit vrijwel altijd in commercieel gesynthetiseerde peptiden; sterke IR-band bij 1673 cm-1 overlapt de amide I-band; verwijderen nodig voor IR-structuurmeting; getest op het antimicrobiele peptide indolicidine; HCl van 2 tot 10 mM verwijdert vrijwel alle TFA zonder de secundaire structuur te veranderen, hogere concentraties kunnen die wel veranderen. Het peptidegehalte komt niet in de abstract voor en is daarom weggelaten. Geen studie bij mensen.
