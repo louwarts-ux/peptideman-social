@@ -1,0 +1,7 @@
+# Geheimen en lokale instellingen (audit 30-11): nooit met git add -A mee.
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+node_modules/
+*.log

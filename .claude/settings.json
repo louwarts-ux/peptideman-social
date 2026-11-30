@@ -7,8 +7,8 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Write|Edit|MultiEdit|mcp__Metricool_Social_Media_Management__.*",
-        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/hooks/poort.js\"" }]
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|mcp__.*[Mm][Ee][Tt][Rr][Ii][Cc][Oo][Oo][Ll].*",
+        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/hooks/poort.js\" || exit 2" }]
       }
     ]
   }
