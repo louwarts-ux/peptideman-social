@@ -18,7 +18,7 @@
 
 ## Aanpassingen ten opzichte van de bron
 - Frontmatter: `name` is een kleine slug met voorvoegsel `agency-`; `color`, `emoji`, `vibe` (en `author`) zijn weg; aan `description` is een herkomstzin toegevoegd.
-- `tools` staat vast per agent: alleen de frontend-developer en de orchestrator mogen bewerken; de reality-checker en de code-auditor lezen en testen alleen; marketing schrijft concepten zonder Bash.
+- `tools` staat vast per agent. Na de beveiligingsaudit van 30-11: wie het web leest, schrijft niet (Reddit en advertenties geven concepten terug als tekst; de UI-designer leest het web niet meer); de frontend-developer heeft geen shell meer (renderen doet de hoofdsessie); de orchestrator verdeelt alleen werk (Read, Grep, Glob, Agent). De reality-checker en de code-auditor lezen en testen alleen.
 - Bovenaan elke agent een blok met de eigen afspraken die voorgaan, en een blok "Specifiek voor deze agent". Het blok bovenaan verwijst naar `kennis/peptideman.md` en `CLAUDE.md`; de keten, de poort-hook en `node scripts/pm.js shield` blijven gelden.
 - De orchestrator verwijst naar agents die hier niet bestaan; het blok bovenaan wijst naar de juiste. Een subagent kan geen subagents starten, dus draai hem als hoofdsessie: `claude --agent agency-agents-orchestrator`.
 - Verder is de tekst ongewijzigd (Engels).
