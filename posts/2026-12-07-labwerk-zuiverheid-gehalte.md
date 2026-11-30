@@ -19,3 +19,4 @@ soort-bron: methodeartikel, geen studie bij mens, dier of cel. De abstract besch
 beeld: posts/media/2026-12-07-labwerk-zuiverheid-gehalte.png
 beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-07-labwerk-zuiverheid-gehalte.png
 claimcheck: GOED
+ingepland: 2026-12-07 11:00 (concept, Metricool-id 447370446)

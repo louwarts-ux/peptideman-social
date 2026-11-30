@@ -18,3 +18,4 @@ bron: https://pubmed.ncbi.nlm.nih.gov/32965931/ (Protein Structure and Function,
 beeld: posts/media/2026-12-09-mythe-peptide-aminozuur.png
 beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-09-mythe-peptide-aminozuur.png
 claimcheck: GOED
+ingepland: 2026-12-09 17:00 (concept, Metricool-id 447370561)

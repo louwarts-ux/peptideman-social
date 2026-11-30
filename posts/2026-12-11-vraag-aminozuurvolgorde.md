@@ -14,3 +14,4 @@ bron: https://pubmed.ncbi.nlm.nih.gov/25667941/ (Medzihradszky KF, Chalkley RJ. 
 beeld: posts/media/2026-12-11-vraag-aminozuurvolgorde.png
 beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-11-vraag-aminozuurvolgorde.png
 claimcheck: GOED
+ingepland: 2026-12-11 17:00 (concept, Metricool-id 447370732)

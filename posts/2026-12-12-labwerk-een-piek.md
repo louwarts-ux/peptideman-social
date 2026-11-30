@@ -16,3 +16,4 @@ experiment: w50 (analist): fotopost za 08:00 met een vraag aan de kijker om reac
 beeld: posts/media/2026-12-12-labwerk-een-piek.png
 beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-12-labwerk-een-piek.png
 claimcheck: GOED
+ingepland: 2026-12-12 08:00 (concept, Metricool-id 447370870)

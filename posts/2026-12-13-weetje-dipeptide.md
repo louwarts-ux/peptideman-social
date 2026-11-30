@@ -15,3 +15,4 @@ soort-bron: overzichtsartikel over scheikundige structuur en conformatie; geen o
 beeld: posts/media/2026-12-13-weetje-dipeptide.png
 beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-13-weetje-dipeptide.png
 claimcheck: GOED
+opmerking: nog NIET ingepland. Metricool gaf: "Metricool couldn't process the media at 'https://peptideman-media-hspj.netlify.app/social/2026-12-13-weetje-dipeptide.png' right now. Try again in a moment." De herpoging is door de sessie geweigerd. Plan zo 13 dec 17:00 als concept (draft: true) opnieuw in.

@@ -19,3 +19,4 @@ bron: https://pubmed.ncbi.nlm.nih.gov/18305355/ (Kunze B et al. J Antibiot (Toky
 beeld: posts/media/2026-12-08-weetje-cyclisch-peptide.png
 beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-08-weetje-cyclisch-peptide.png
 claimcheck: GOED
+ingepland: 2026-12-08 17:00 (concept, Metricool-id 447370539)
