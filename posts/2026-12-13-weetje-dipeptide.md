@@ -1,11 +1,11 @@
 kanaal: TikTok
 pijler: Weetje
-titel: Aspartaam is een dipeptide
-eerste-beeld: Aspartaam is een peptide.
-beeldtekst: Aspartaam is een peptide. Een kleintje: twee bouwstenen aan elkaar. Scheikundig heet het L-aspartyl-L-fenylalanine-methylester. Die twee bouwstenen zijn aminozuren, de losse onderdelen waaruit eiwitten bestaan. Twee aan elkaar heet een dipeptide.
+titel: Aspartaam is een peptide, echt waar
+eerste-beeld: Aspartaam is een peptide. Echt waar.
+beeldtekst: Aspartaam is een peptide. Echt waar. Twee aminozuren aan elkaar = een dipeptide. Aminozuren zijn de losse bouwstenen van eiwitten. Twee aan elkaar heet een dipeptide. Aspartaam is zo'n paar (met een methylgroep erbij).
 
 caption: |
-  Aspartaam is een dipeptide: twee aminozuren, de bouwstenen van eiwitten, aan elkaar. Uitsluitend voor onderzoek.
+  Twee aminozuren aan elkaar = een dipeptide. Aspartaam is zo'n paar. Uitsluitend voor onderzoek.
 
 hashtags: #peptideonderzoek #aminozuren #biochemie #scheikunde
 

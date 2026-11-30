@@ -2,10 +2,10 @@ kanaal: Pinterest
 pijler: Labwerk
 pin-titel: Wat is TFA in een peptide?
 pin-link: https://peptideman.nl
-beeldtekst: Wat is TFA? Een restje uit het maakproces van peptiden. Wat is het? Trifluorazijnzuur: een stof uit het syntheseproces. Wat blijft er over? Een geladen deeltje, een tegenion, dat aan het peptide blijft hangen. Laboratoriumstudie (2007): TFA zit vrijwel altijd in commercieel gemaakte peptiden en kan een infraroodmeting storen. Verdund zoutzuur haalde het weg.
+beeldtekst: Wat is TFA? Wat zit er naast het peptide in het poeder? Wat is het? Trifluorazijnzuur: een stof uit het syntheseproces. Wat blijft er over? Een deeltje dat aan het peptide blijft zitten (een tegenion). Laboratoriumstudie (2007): TFA zit vrijwel altijd in peptiden die in een lab worden gemaakt. Het kan een meting met infrarood (een lichtmeting) verstoren. Verdund zoutzuur haalde het in een testpeptide vrijwel helemaal weg.
 
 caption: |
-  Wat is TFA in een peptide? TFA (trifluorazijnzuur) is een stof uit het syntheseproces. Het blijft als geladen deeltje, een tegenion, aan het peptide hangen. Een laboratoriumstudie (2007) meldt dat TFA vrijwel altijd in commercieel gemaakte peptiden zit en een infraroodmeting kan storen. Verdund zoutzuur haalde het weg.
+  Wat is TFA in een peptide? TFA (trifluorazijnzuur) blijft na het maken als tegenion aan het peptide zitten. Een laboratoriumstudie (2007) meldt dat het vrijwel altijd in lab-peptiden zit en een infraroodmeting kan storen.
 
   Soort bron: laboratoriumstudie (chemie), geen onderzoek bij mensen of dieren.
 

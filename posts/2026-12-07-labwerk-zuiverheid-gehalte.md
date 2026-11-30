@@ -5,7 +5,7 @@ pin-link: https://peptideman.nl
 beeldtekst: Gehalte van een peptide. Niet het hele poeder in een flacon is peptide. Voorbeeld met verzonnen getallen: 100 mg poeder = 80 mg peptide + 12 mg water + 8 mg tegenion. Gehalte: 80 van de 100 mg is peptide. Zuiverheid: hoeveel van dat peptide de juiste stof is. Beide kunnen kloppen: 99% zuiver, 80% gehalte.
 
 caption: |
-  Wat is het gehalte van een peptide? Het gehalte is het deel van het poeder dat peptide is; de rest kan bijvoorbeeld water en tegenion zijn. Zuiverheid is iets anders: hoeveel van dat peptide de juiste stof is. In het beeld staat een rekenvoorbeeld met verzonnen getallen, geen meting.
+  Wat is het gehalte van een peptide? Het gehalte is het deel van het poeder dat peptide is; de rest kan bijvoorbeeld water en tegenion zijn. Zuiverheid is iets anders: hoeveel van dat peptide de juiste stof is. Het rekenvoorbeeld is verzonnen, geen meting.
 
   Bron: methodeartikel (2023) over referentiestandaarden voor peptiden. Geen studie bij mens, dier of cel.
 

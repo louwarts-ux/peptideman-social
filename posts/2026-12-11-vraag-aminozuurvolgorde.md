@@ -5,7 +5,7 @@ pin-link: https://peptideman.nl
 beeldtekst: Tandem-massaspectrometrie (MS/MS): het peptide wordt in stukjes gebroken en uit de massa's van die stukjes leiden onderzoekers de volgorde af.
 
 caption: |
-  De aminozuurvolgorde van een peptide bepalen onderzoekers met tandem-massaspectrometrie (MS/MS): het peptide wordt in stukjes gebroken en uit de massa's van die stukjes leiden ze de volgorde af. Een overzichtsartikel uit 2015 (review en tutorial over de novo sequencing) laat zien hoe je die volgorde afleidt uit fragmentatiedata. Soort bron: laboratoriummethode, geen mens of dier. Uitsluitend voor onderzoek.
+  De volgorde van aminozuren in een peptide bepalen onderzoekers met tandem-massaspectrometrie (MS/MS): het peptide wordt in stukjes gebroken en uit de massa's van die stukjes leiden ze de volgorde af. Bron: overzichtsartikel uit 2015 over de novo sequencing (PubMed 25667941), een laboratoriummethode. Uitsluitend voor onderzoek.
 
 hashtags: #aminozuurvolgorde #massaspectrometrie #peptideonderzoek #labwerk #PeptideMan
 
