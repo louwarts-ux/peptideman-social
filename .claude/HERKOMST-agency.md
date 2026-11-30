@@ -11,9 +11,10 @@
 | `agency-reality-checker.md` | `testing/testing-reality-checker.md` |
 | `agency-ai-code-auditor.md` | `security/security-ai-generated-code-auditor.md` |
 | `agency-reddit-community-builder.md` | `marketing/marketing-reddit-community-builder.md` |
+| `agency-ad-creative-strategist.md` | `paid-media/paid-media-creative-strategist.md` |
 | `agency-agents-orchestrator.md` | `specialized/agents-orchestrator.md` |
 
-- Niet overgenomen: Ad Creative Strategist (`paid-media/paid-media-creative-strategist.md`), want PeptideMan doet geen betaalde advertenties.
+- Ad Creative Strategist op 30-11-2026 alsnog toegevoegd op verzoek van David. PeptideMan draait geen betaalde advertenties; deze agent schrijft alleen concepten en testplannen, zet niets live en geeft geen budget uit.
 
 ## Aanpassingen ten opzichte van de bron
 - Frontmatter: `name` is een kleine slug met voorvoegsel `agency-`; `color`, `emoji`, `vibe` (en `author`) zijn weg; aan `description` is een herkomstzin toegevoegd.
