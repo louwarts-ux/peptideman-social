@@ -9,10 +9,12 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const MEDIA = path.join(ROOT, 'posts', 'media') + path.sep;
+const MEDIA = path.join(fs.realpathSync(ROOT), 'posts', 'media') + path.sep;
 
 function bronPad(arg) {
-  const src = path.resolve(String(arg || ''));
+  let src = path.resolve(String(arg || ''));
+  // Een symlink in posts/media/ naar bijv. ~/.env mag niet: kijk waar het bestand echt staat.
+  if (fs.existsSync(src)) src = fs.realpathSync(src);
   if (!src.startsWith(MEDIA) || !src.endsWith('.html')) {
     throw new Error(`Alleen HTML in posts/media/ (kreeg ${arg || 'niets'}).`);
   }

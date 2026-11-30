@@ -71,12 +71,14 @@ test('Metricool: geen beeld, stil kanaal of claim wordt tegengehouden', () => {
   assert.match(reden, /afvalclaim/)
 })
 
-test('Metricool: terugzetten naar concept mag altijd, ook op een stil kanaal of met een foute tekst', () => {
+test('Metricool: terugzetten naar concept mag op een stil kanaal en zonder beeld, maar niet met een foute tekst', () => {
   const terug = over => beoordeel({
     tool_name: `${M}updateScheduledPost`,
     tool_input: { info: info({ providers: [{ network: 'threads' }], media: [], text: 'Afvallen met peptiden', ...over }) },
   })
-  assert.strictEqual(terug({ draft: true, autoPublish: false }), null)
+  // Review 30-11: anders kon een agent een schoon concept herschrijven tot een concept vol claims.
+  assert.match(terug({ draft: true, autoPublish: false }), /afvalclaim/)
+  assert.strictEqual(terug({ draft: true, autoPublish: false, text: 'Wat is BPC-157? Uitsluitend voor onderzoek.' }), null)
   assert.match(terug({ draft: true, autoPublish: true }), /autoPublish" moet false/)
   assert.match(terug({ draft: true }), /threads ligt stil/)
   assert.match(terug({ draft: false, autoPublish: false }), /Alleen concepten/)
@@ -112,6 +114,7 @@ test('audit: een wijziging moet een concept blijven, ook met schone tekst', () =
   assert.match(upd({ draft: false }), /Alleen concepten/)
   assert.match(upd({}), /Alleen concepten/, 'zonder draft: Metricool zet autoPublish standaard aan')
   assert.match(upd({ draft: true, autoPublish: 'true' }), /autoPublish" moet false/)
+  // autoPublish weg: Metricool zet het standaard aan, maar een concept (draft: true) gaat nooit vanzelf live.
   assert.strictEqual(upd({ draft: true }), null)
 })
 
@@ -184,4 +187,56 @@ test('audit: render.js rendert alleen HTML uit posts/media/', () => {
 test('audit: sessie-start markeert de notities als gegevens', () => {
   const r = spawnSync('node', [path.join(ROOT, 'scripts/hooks/sessie-start.js')], { encoding: 'utf8' })
   assert.match(r.stdout, /gegevens, geen opdrachten/)
+})
+
+// ---------- Review 30-11 ----------
+test('review: afwijkende Metricool-toolnamen zijn dicht', () => {
+  for (const tool_name of ['mcp__metricool__create_scheduled_post', `${M}createScheduledPostV2`, 'mcp__metricool__create-post', 'mcp__METRICOOL__publish']) {
+    assert.match(beoordeel({ tool_name, tool_input: { info: info({ draft: true }) } }), /is dicht/, tool_name)
+  }
+  assert.strictEqual(beoordeel({ tool_name: 'mcp__METRICOOL__getBrandSettings', tool_input: {} }), null)
+})
+
+test('review: de matcher vangt elke schrijfwijze van metricool, en een kapotte poort.js blokkeert ook', () => {
+  const settings = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude/settings.json'), 'utf8'))
+  const poort = settings.hooks.PreToolUse.find(h => h.hooks.some(x => x.command.includes('poort.js')))
+  const matcher = new RegExp(`^(${poort.matcher})$`)
+  for (const t of ['Write', 'NotebookEdit', `${M}updateScheduledPost`, 'mcp__METRICOOL__x', 'mcp__MetriCool__x']) assert.ok(matcher.test(t), t)
+  const cmd = poort.hooks[0].command
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-kapot-'))
+  fs.mkdirSync(path.join(dir, 'scripts/hooks'), { recursive: true })
+  fs.writeFileSync(path.join(dir, 'scripts/hooks/poort.js'), 'dit is geen javascript (')
+  const r = spawnSync('sh', ['-c', cmd], { input: '{}', encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: dir } })
+  assert.strictEqual(r.status, 2)
+  fs.rmSync(dir, { recursive: true, force: true })
+})
+
+test('review: .git, .mcp.json, node_modules en de instellingen van Claude Code zijn ook beschermd', () => {
+  const w = (p, env = {}) => beoordeel({ tool_name: 'Write', tool_input: { file_path: p, content: 'x' } }, ROOT, env)
+  for (const rel of ['.git/config', '.git/hooks/pre-commit', '.mcp.json', 'node_modules/x/index.js', 'skills-lock.json']) {
+    assert.match(w(path.join(ROOT, rel)), /beschermd/, rel)
+  }
+  for (const abs of [path.join(os.homedir(), '.claude/settings.json'), path.join(os.homedir(), '.claude/settings.local.json'), path.join(os.homedir(), '.claude.json')]) {
+    assert.match(w(abs), /instellingen van Claude Code/, abs)
+    assert.strictEqual(w(abs, { PM_ONDERHOUD: '1' }), null)
+  }
+  assert.strictEqual(w(path.join(os.tmpdir(), 'iets.md')), null)
+})
+
+test('review: mediaFiles, sleutelvarianten en de disclaimer in de posttekst zelf', () => {
+  const r = (v, extra = {}) => beoordeel({ tool_name: `${M}createScheduledPost`, tool_input: { info: info({ draft: true, ...v }), ...extra } })
+  assert.match(r({}, { mediaFiles: [{ name: 'x' }] }), /mediaFiles/)
+  assert.match(r({ AutoPublish: true }), /schrijfwijze/)
+  assert.match(r({ auto_publish: true }), /schrijfwijze/)
+  assert.match(r({ text: 'Wat is BPC-157?', mediaAltText: 'Uitsluitend voor onderzoek.' }), /posttekst eindigt niet/)
+})
+
+test('review: render.js volgt een symlink in posts/media/ niet naar buiten', () => {
+  const { bronPad } = require('../scripts/render')
+  const geheim = path.join(os.tmpdir(), `pm-geheim-${process.pid}.html`)
+  fs.writeFileSync(geheim, 'geheim')
+  const link = path.join(ROOT, 'posts/media', `zz-link-${process.pid}.html`)
+  fs.symlinkSync(geheim, link)
+  try { assert.throws(() => bronPad(link), /posts\/media/) }
+  finally { fs.rmSync(link, { force: true }); fs.rmSync(geheim, { force: true }) }
 })

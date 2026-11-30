@@ -13,7 +13,10 @@ const path = require('path')
 
 const MEDIA_SITE = 'https://peptideman-media-hspj.netlify.app/'
 const PIN_LINK = /^https:\/\/(www\.)?peptideman\.nl(\/|$)/
-const BESCHERMD = /^(scripts|\.claude|tests|\.agents)\/|^(claude\.md|package(-lock)?\.json|\.gitignore)$/i
+const BESCHERMD = /^(scripts|\.claude|tests|\.agents|\.git|node_modules)\/|^(claude\.md|package(-lock)?\.json|\.gitignore|\.mcp\.json|skills-lock\.json)$/i
+// Buiten de repo: de instellingen van Claude Code zelf (hooks uitzetten, PM_ONDERHOUD zetten, MCP-servers).
+const INSTELLINGEN_BUITEN = /(^|\/)\.claude\/settings(\.local)?\.json$|(^|\/)\.claude\.json$/i
+const METRICOOL_ACTIES = ['createScheduledPost', 'updateScheduledPost']
 const SCHRIJVEN = ['Write', 'Edit', 'MultiEdit', 'NotebookEdit']
 
 // Pas laden als het nodig is: een kapotte regels.js mag het repareren ervan (met PM_ONDERHOUD=1) niet blokkeren.
@@ -43,8 +46,8 @@ function publiekeTekst(info) {
 }
 
 function metricool(actie, input) {
-  if (/^get/.test(actie)) return null
-  if (!['createScheduledPost', 'updateScheduledPost'].includes(actie)) {
+  if (/^get[A-Za-z]*$/.test(actie)) return null
+  if (!METRICOOL_ACTIES.includes(actie)) {
     return `Metricool ${actie} is dicht. Alleen gegevens lezen en concepten aanmaken of wijzigen (createScheduledPost/updateScheduledPost met "draft": true); David zet ze zelf op ingepland.`
   }
   let info
@@ -54,6 +57,9 @@ function metricool(actie, input) {
     return 'Kan "info" niet lezen als JSON.'
   }
   if (!isObject(info)) return '"info" moet een object zijn.'
+  if (Array.isArray(input.mediaFiles) && input.mediaFiles.length) return '"mediaFiles" is dicht; zet beelden in "media" (van de media-site).'
+  const varianten = Object.keys(info).filter(k => /^(draft|auto_?publish)$/i.test(k) && k !== 'draft' && k !== 'autoPublish')
+  if (varianten.length) return `Onbekende schrijfwijze ${varianten.join(', ')}; gebruik precies "draft" en "autoPublish".`
   // Het Metricool-abonnement heeft geen goedkeuringsflow, dus een concept is de enige veilige route:
   // dat gaat nooit vanzelf live. Ook een wijziging moet een concept blijven.
   if (info.draft !== true) {
@@ -62,10 +68,10 @@ function metricool(actie, input) {
   if (info.autoPublish !== undefined && info.autoPublish !== false) {
     return '"autoPublish" moet false zijn (of weg).'
   }
-  // Terugtrekken: een bestaande post terugzetten naar concept zonder automatisch publiceren mag altijd,
-  // ook op een stil kanaal, zonder beeld of met een tekst die de regels breekt. Juist zo'n post moet je
-  // van de planning kunnen halen.
-  if (actie === 'updateScheduledPost' && info.autoPublish === false) return null
+  // Terugtrekken: een bestaande post terugzetten naar concept zonder automatisch publiceren mag ook op een
+  // stil kanaal of zonder beeld. De tekst, de links en de beelden worden wel getoetst (review 30-11): anders
+  // kon een agent een schoon concept herschrijven tot een concept vol claims.
+  const terugtrekken = actie === 'updateScheduledPost' && info.autoPublish === false
 
   const providers = info.providers ?? []
   if (!Array.isArray(providers) || !providers.every(isObject)) return '"providers" moet een lijst met objecten zijn.'
@@ -76,8 +82,8 @@ function metricool(actie, input) {
   const problemen = []
   const { checkText, KANALEN } = regels()
   const anders = netwerken.filter(n => !KANALEN.includes(n))
-  if (anders.length) problemen.push(`kanaal ${anders.join(', ')} ligt stil; alleen TikTok en Pinterest`)
-  if (!media.length) problemen.push('geen beeld: Pinterest en TikTok weigeren een post zonder beeld')
+  if (anders.length && !terugtrekken) problemen.push(`kanaal ${anders.join(', ')} ligt stil; alleen TikTok en Pinterest`)
+  if (!media.length && !terugtrekken) problemen.push('geen beeld: Pinterest en TikTok weigeren een post zonder beeld')
   for (const m of media) {
     if (!/^https:\/\//.test(m)) problemen.push(`beeld "${m}" is geen openbare https-link`)
     // Een bestaande post kan beelden op Metricools eigen opslag hebben; een nieuwe komt van de media-site.
@@ -86,6 +92,10 @@ function metricool(actie, input) {
   const pinLink = isObject(info.pinterestData) ? info.pinterestData.pinLink : undefined
   if (pinLink !== undefined && pinLink !== '' && !PIN_LINK.test(String(pinLink))) problemen.push(`pin-link "${pinLink}" gaat niet naar peptideman.nl`)
   problemen.push(...checkText(publiekeTekst(info), { kanaal: netwerken.join(' ') }).fout)
+  // De disclaimer hoort in de posttekst zelf, niet ergens in een alt-tekst of reactie.
+  if (typeof info.text === 'string' && info.text.trim() && !/uitsluitend voor onderzoek/i.test(info.text)) {
+    problemen.push('de posttekst eindigt niet met "Uitsluitend voor onderzoek."')
+  }
   return problemen.length ? `Metricool-post tegengehouden:\n- ${problemen.join('\n- ')}` : null
 }
 
@@ -94,7 +104,12 @@ function beoordeel({ tool_name: tool, tool_input: input } = {}, projectDir = pro
   if (SCHRIJVEN.includes(tool)) {
     const doel = input.file_path ?? input.notebook_path ?? ''
     const rel = path.relative(projectDir, path.resolve(projectDir, String(doel))).split(path.sep).join('/')
-    if (rel.startsWith('../') || path.isAbsolute(rel)) return null // buiten de repo: niet aan deze poort
+    if (rel.startsWith('../') || path.isAbsolute(rel)) {
+      const abs = path.resolve(projectDir, String(doel)).split(path.sep).join('/')
+      return INSTELLINGEN_BUITEN.test(abs) && env.PM_ONDERHOUD !== '1'
+        ? `${abs} zijn instellingen van Claude Code (hooks, rechten). Alleen David past dit aan, met PM_ONDERHOUD=1.`
+        : null
+    }
     if (BESCHERMD.test(rel)) {
       return env.PM_ONDERHOUD === '1' ? null
         : `${rel} is beschermd (poort, regels, agents, tests). Alleen David past dit aan: start de sessie met PM_ONDERHOUD=1.`
@@ -104,8 +119,9 @@ function beoordeel({ tool_name: tool, tool_input: input } = {}, projectDir = pro
     const { fout } = regels().checkPost(nieuweInhoud(tool, input))
     return fout.length ? `Post ${rel} houdt zich niet aan de regels:\n- ${fout.join('\n- ')}` : null
   }
-  const m = /^mcp__.*metricool.*__([A-Za-z]+)$/i.exec(String(tool ?? ''))
-  if (m) return metricool(m[1], input)
+  // Elke tool met metricool in de naam; wat niet precies een bekende actie is, is dicht.
+  const naam = String(tool ?? '')
+  if (/^mcp__/.test(naam) && /metricool/i.test(naam)) return metricool(naam.split('__').pop(), input)
   return null
 }
 
@@ -118,7 +134,8 @@ if (require.main === module) {
     let reden
     try {
       const event = JSON.parse(raw)
-      reden = beoordeel(event, process.env.CLAUDE_PROJECT_DIR || event.cwd || process.cwd())
+      // Zonder CLAUDE_PROJECT_DIR: de repo waar deze poort in staat (niet de huidige map: die kan een submap zijn).
+      reden = beoordeel(event, process.env.CLAUDE_PROJECT_DIR || path.resolve(__dirname, '../..'))
     } catch (e) {
       reden = `De poort kon dit niet controleren (${e.message}), dus het gaat niet door. Herstel de poort of de regels (met PM_ONDERHOUD=1).`
     }

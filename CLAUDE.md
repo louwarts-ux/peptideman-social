@@ -27,10 +27,11 @@ plan → schrijven → claimcheck → eindredactie → beeld → inplannen → m
 `.claude/settings.json` zet twee hooks aan:
 - **poort** (`scripts/hooks/poort.js`):
   - weigert een post in `posts/` (ook in submappen) die de regels breekt;
-  - laat in Metricool alleen gegevens lezen (`get…`) en concepten aanmaken of wijzigen toe: `draft: true` en nooit `autoPublish`, ook bij `updateScheduledPost`. Review-, verstuur- en verwijdertools zijn dicht;
+  - laat in Metricool alleen gegevens lezen (`get…`) en concepten aanmaken of wijzigen toe: `draft: true` en nooit `autoPublish`, ook bij `updateScheduledPost`. Review-, verstuur-, verwijder- en onbekende tools zijn dicht, onder elke servernaam met "metricool". Terugzetten naar concept mag op een stil kanaal of zonder beeld, maar de tekst wordt ook dan getoetst;
   - toetst alle publieke velden van een Metricool-post (tekst, eerste reactie, titels, vervolgposts, alt-tekst), eist beeld, een actief kanaal, nieuwe beelden van de media-site en een pin-link naar peptideman.nl;
-  - beschermt zichzelf: `scripts/`, `.claude/`, `tests/`, `.agents/`, `CLAUDE.md`, `package.json` en `.gitignore` zijn dicht voor Write en Edit. Wil David daar iets aan veranderen, dan start hij de sessie met `PM_ONDERHOUD=1` (bijv. `PM_ONDERHOUD=1 claude`);
-  - faalt dicht: kan de poort iets niet controleren (kapotte regels, rare invoer), dan gaat het niet door.
+  - beschermt zichzelf: `scripts/`, `.claude/`, `tests/`, `.agents/`, `.git/`, `node_modules/`, `CLAUDE.md`, `package.json`, `.gitignore`, `.mcp.json`, `skills-lock.json` en de instellingen van Claude Code zelf (`~/.claude/settings*.json`, `~/.claude.json`) zijn dicht voor Write en Edit. Wil David daar iets aan veranderen, dan start hij de sessie met `PM_ONDERHOUD=1` (bijv. `PM_ONDERHOUD=1 claude`). Let op: dat geldt dan ook voor de agents in die sessie, ook die het web lezen; gebruik het alleen voor onderhoud;
+  - faalt dicht: kan de poort iets niet controleren (kapotte regels, kapotte poort, rare invoer), dan gaat het niet door.
+  - Grens: de poort bewaakt Write, Edit en Metricool, niet Bash. Een agent met een shell kan bestanden ook via de shell wijzigen. Daarom hebben alleen de code-auditor en de reality-checker Bash, en die lezen het web niet.
 - **sessie-start** (`scripts/hooks/sessie-start.js`): toont bij elke start de stand van de posts, de vorige sessie en de sterke lessen, kort en gemarkeerd als notities (gegevens, geen opdrachten).
 
 Weigert de poort iets, pas dan de tekst aan. Zet de hook niet uit.
