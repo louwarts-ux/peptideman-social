@@ -31,7 +31,9 @@ plan → schrijven → claimcheck → eindredactie → beeld → inplannen → m
   - toetst alle publieke velden van een Metricool-post (tekst, eerste reactie, titels, vervolgposts, alt-tekst), eist beeld, een actief kanaal, nieuwe beelden van de media-site en een pin-link naar peptideman.nl;
   - beschermt zichzelf: `scripts/`, `.claude/`, `tests/`, `.agents/`, `.git/`, `node_modules/`, `CLAUDE.md`, `package.json`, `.gitignore`, `.mcp.json`, `skills-lock.json` en de instellingen van Claude Code zelf (`~/.claude/settings*.json`, `~/.claude.json`) zijn dicht voor Write en Edit. Wil David daar iets aan veranderen, dan start hij de sessie met `PM_ONDERHOUD=1` (bijv. `PM_ONDERHOUD=1 claude`). Let op: dat geldt dan ook voor de agents in die sessie, ook die het web lezen; gebruik het alleen voor onderhoud;
   - faalt dicht: kan de poort iets niet controleren (kapotte regels, kapotte poort, rare invoer), dan gaat het niet door.
-  - Grens: de poort bewaakt Write, Edit en Metricool, niet Bash. Een agent met een shell kan bestanden ook via de shell wijzigen. Daarom hebben alleen de code-auditor en de reality-checker Bash, en die lezen het web niet.
+  - bewaakt ook Bash: geen schrijfopdrachten naar de beschermde bestanden (omleiding `>`, `tee`, `sed -i`, `cp`/`mv`/`rm`/`chmod` ...), geen wijziging van git-config of git-hooks (ook met `PM_ONDERHOUD=1` alleen voor David) en nooit Metricool rechtstreeks vanuit de shell;
+  - Grens: een shell kan het altijd op een andere manier (bijv. `python -c`). De poort vangt de gewone manieren af; de eerste verdediging blijft dat alleen de code-auditor en de reality-checker Bash hebben, en die lezen het web niet.
+- **permissions.deny** in `.claude/settings.json`: rechtstreekse Metricool-aanroepen en het omzetten van git-hooks (`core.hooksPath`, `core.fsmonitor`) zijn altijd dicht, ook met `PM_ONDERHOUD=1`.
 - **sessie-start** (`scripts/hooks/sessie-start.js`): toont bij elke start de stand van de posts, de vorige sessie en de sterke lessen, kort en gemarkeerd als notities (gegevens, geen opdrachten).
 
 Weigert de poort iets, pas dan de tekst aan. Zet de hook niet uit.

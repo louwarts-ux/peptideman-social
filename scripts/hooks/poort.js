@@ -6,6 +6,11 @@
 //   PM_ONDERHOUD=1 zet. Zo kan een agent die een webpagina las de controles niet uitzetten.
 // - Metricool: alleen gegevens lezen (get*) en concepten aanmaken of wijzigen (draft: true, nooit
 //   autoPublish), met schone tekst in alle publieke velden en beeld. Al het andere is dicht.
+// - Bash: geen schrijfopdrachten naar diezelfde beschermde bestanden (omleiding, tee, sed -i, cp/mv/rm ...),
+//   geen wijziging aan git-hooks of git-config en geen rechtstreekse aanroep van Metricool (tenzij
+//   PM_ONDERHOUD=1, behalve Metricool: dat blijft altijd via de MCP-tools en deze poort lopen).
+//   Grens: een shell kan dit altijd op een andere manier (python -c, base64 ...). Dit vangt de gewone
+//   manieren af; de eerste verdediging blijft dat agents die het web lezen geen shell hebben.
 // Exit 2 blokkeert de tool; de melding op stderr gaat terug naar Claude.
 // Faalt de poort zelf (kapotte regels.js, rare invoer), dan blokkeert hij ook: liever dicht dan open.
 const fs = require('fs')
@@ -18,6 +23,33 @@ const BESCHERMD = /^(scripts|\.claude|tests|\.agents|\.git|node_modules)\/|^(cla
 const INSTELLINGEN_BUITEN = /(^|\/)\.claude\/settings(\.local)?\.json$|(^|\/)\.claude\.json$/i
 const METRICOOL_ACTIES = ['createScheduledPost', 'updateScheduledPost']
 const SCHRIJVEN = ['Write', 'Edit', 'MultiEdit', 'NotebookEdit']
+
+// Bash (audit-review 30-11). Een beschermd pad zoals het in een shellopdracht kan staan.
+const KERN = String.raw`(?:\./|~/)?(?:(?:scripts|\.claude|tests|\.agents|\.git|node_modules)(?:/|(?=[\s"';|&)]|$))|(?:CLAUDE\.md|package(?:-lock)?\.json|\.gitignore|\.mcp\.json|skills-lock\.json|\.claude\.json)(?![\w.-]))`
+const PAD = String.raw`(?:^|[\s"'=:(/])` + KERN
+const SCHRIJF_BASH = [
+  new RegExp(String.raw`>>?\s*["']?` + KERN, 'i'),                     // > of >> naar een beschermd pad
+  new RegExp(String.raw`\btee\b[^|;&]*` + PAD, 'i'),
+  new RegExp(String.raw`\bsed\b[^|;&]*\s-[a-zA-Z]*i[^|;&]*` + PAD, 'i'),
+  new RegExp(String.raw`\b(?:cp|mv|rm|ln|chmod|chown|truncate|install|rsync|touch|dd|unlink|rmdir)\b[^|;&]*` + PAD, 'i'),
+  new RegExp(String.raw`\b(?:perl|ruby)\b[^|;&]*\s-[a-zA-Z]*i[^|;&]*` + PAD, 'i'),
+  /\bgit\b[^|;&]*\b(?:config|update-index)\b/i,
+  /\bgit\b[^|;&]*\s-c\s+core\./i,
+  /\bcore\.(?:hookspath|fsmonitor|sshcommand|editor|pager)\b/i,
+]
+const METRICOOL_BASH = /metricool\.com|\bmetricool\b[^|;&]*\b(?:curl|wget|http|fetch|requests)\b|\b(?:curl|wget|http|fetch|requests)\b[^|;&]*metricool/i
+
+function bash(command, env) {
+  const cmd = String(command ?? '')
+  if (METRICOOL_BASH.test(cmd)) {
+    return 'Metricool alleen via de Metricool-tools (en dus via deze poort), niet rechtstreeks vanuit de shell.'
+  }
+  if (env.PM_ONDERHOUD === '1') return null
+  if (SCHRIJF_BASH.some(re => re.test(cmd))) {
+    return 'Deze shellopdracht schrijft naar beschermde bestanden (poort, regels, agents, tests, git) of past git-instellingen aan. Alleen David doet dit: start de sessie met PM_ONDERHOUD=1.'
+  }
+  return null
+}
 
 // Pas laden als het nodig is: een kapotte regels.js mag het repareren ervan (met PM_ONDERHOUD=1) niet blokkeren.
 const regels = () => require('../lib/regels')
@@ -101,6 +133,7 @@ function metricool(actie, input) {
 
 function beoordeel({ tool_name: tool, tool_input: input } = {}, projectDir = process.cwd(), env = process.env) {
   if (!isObject(input)) input = {}
+  if (tool === 'Bash') return bash(input.command, env)
   if (SCHRIJVEN.includes(tool)) {
     const doel = input.file_path ?? input.notebook_path ?? ''
     const rel = path.relative(projectDir, path.resolve(projectDir, String(doel))).split(path.sep).join('/')
@@ -125,7 +158,7 @@ function beoordeel({ tool_name: tool, tool_input: input } = {}, projectDir = pro
   return null
 }
 
-module.exports = { beoordeel, publiekeTekst }
+module.exports = { beoordeel, publiekeTekst, bash }
 
 if (require.main === module) {
   let raw = ''

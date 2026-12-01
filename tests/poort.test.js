@@ -201,7 +201,7 @@ test('review: de matcher vangt elke schrijfwijze van metricool, en een kapotte p
   const settings = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude/settings.json'), 'utf8'))
   const poort = settings.hooks.PreToolUse.find(h => h.hooks.some(x => x.command.includes('poort.js')))
   const matcher = new RegExp(`^(${poort.matcher})$`)
-  for (const t of ['Write', 'NotebookEdit', `${M}updateScheduledPost`, 'mcp__METRICOOL__x', 'mcp__MetriCool__x']) assert.ok(matcher.test(t), t)
+  for (const t of ['Write', 'NotebookEdit', 'Bash', `${M}updateScheduledPost`, 'mcp__METRICOOL__x', 'mcp__MetriCool__x']) assert.ok(matcher.test(t), t)
   const cmd = poort.hooks[0].command
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-kapot-'))
   fs.mkdirSync(path.join(dir, 'scripts/hooks'), { recursive: true })
@@ -239,4 +239,49 @@ test('review: render.js volgt een symlink in posts/media/ niet naar buiten', () 
   fs.symlinkSync(geheim, link)
   try { assert.throws(() => bronPad(link), /posts\/media/) }
   finally { fs.rmSync(link, { force: true }); fs.rmSync(geheim, { force: true }) }
+})
+
+// ---------- Bash-blokkade ----------
+test('bash: schrijven naar beschermde bestanden is dicht, gewoon werk niet', () => {
+  const b = (command, env = {}) => beoordeel({ tool_name: 'Bash', tool_input: { command } }, ROOT, env)
+  for (const c of ['echo x > scripts/lib/regels.js', 'echo a>.gitignore', 'sed -i s/a/b/ scripts/hooks/poort.js', 'rm -rf .claude/agents',
+    'cp /tmp/x .claude/settings.json', 'echo hi | tee -a CLAUDE.md', 'touch .git/hooks/pre-commit', 'chmod +x scripts/hooks/poort.js',
+    'git config core.hooksPath /tmp/h', 'git -c core.hooksPath=/tmp/h status', 'mv a.md ~/.claude/settings.json']) {
+    assert.match(b(c), /beschermde bestanden/, c)
+    assert.strictEqual(b(c, { PM_ONDERHOUD: '1' }), null, `${c} (onderhoud)`)
+  }
+  for (const c of ['cat scripts/lib/regels.js', 'npm test', 'node scripts/pm.js check', 'node scripts/render.js posts/media/a.html',
+    'git status && git add posts/x.md && git commit -m x', 'echo x >> posts/a.md', 'cp a.md posts/tests.md', 'git log -- scripts/', 'ls tests']) {
+    assert.strictEqual(b(c), null, c)
+  }
+})
+
+test('bash: Metricool rechtstreeks vanuit de shell is altijd dicht, ook in onderhoud', () => {
+  const b = (command, env = {}) => beoordeel({ tool_name: 'Bash', tool_input: { command } }, ROOT, env)
+  for (const c of ['curl -X POST https://app.metricool.com/api/v2/scheduler/posts', `python3 -c "import requests; requests.post('https://app.metricool.com')"`]) {
+    assert.match(b(c), /Metricool/, c)
+    assert.match(b(c, { PM_ONDERHOUD: '1' }), /Metricool/, c)
+  }
+  assert.strictEqual(b('grep -r metricool kennis/'), null)
+})
+
+test('bash: deny-regels in settings.json voor Metricool en git-hooks', () => {
+  const s = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude/settings.json'), 'utf8'))
+  for (const r of ['Bash(*metricool.com*)', 'Bash(*core.hooksPath*)', 'Bash(*core.fsmonitor*)']) assert.ok(s.permissions.deny.includes(r), r)
+})
+
+test('hook-commando: kapotte poort blokkeert, behalve in onderhoud', () => {
+  const s = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude/settings.json'), 'utf8'))
+  const cmd = s.hooks.PreToolUse.find(h => h.hooks.some(x => x.command.includes('poort.js'))).hooks[0].command
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-kapot2-'))
+  fs.mkdirSync(path.join(dir, 'scripts/hooks'), { recursive: true })
+  fs.writeFileSync(path.join(dir, 'scripts/hooks/poort.js'), 'dit is geen javascript (')
+  const draai = env => spawnSync('sh', ['-c', cmd], { input: '{}', encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: dir, ...env } }).status
+  assert.strictEqual(draai({ PM_ONDERHOUD: '' }), 2)
+  assert.strictEqual(draai({ PM_ONDERHOUD: '1' }), 0, 'in onderhoud kan David de kapotte poort repareren')
+  // Een bewuste weigering (exit 2) blijft ook in onderhoud een weigering.
+  const event = JSON.stringify({ tool_name: 'Bash', tool_input: { command: 'curl https://app.metricool.com' } })
+  const echt = spawnSync('sh', ['-c', cmd], { input: event, encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: ROOT, PM_ONDERHOUD: '1' } })
+  assert.strictEqual(echt.status, 2)
+  fs.rmSync(dir, { recursive: true, force: true })
 })
