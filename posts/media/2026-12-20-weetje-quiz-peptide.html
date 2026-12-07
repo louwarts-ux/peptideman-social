@@ -1,32 +1,32 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><title>Weetje quiz peptide</title>
+<html lang="nl"><head><meta charset="utf-8"><title>Vraag van de dag quiz peptide</title>
 <style>
 :root{--bg:#0B0B0D;--gold:#C9A227;--text:#B7B1A3;--light:#F5F2EA;--surface:#141417;--border:#3A3A42}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;background:var(--bg)}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);position:relative;overflow:hidden}
-.tag{position:absolute;top:150px;left:90px;font-size:34px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
-h1{position:absolute;top:220px;left:90px;right:90px;font-size:190px;line-height:1.02;color:var(--light);font-weight:800;letter-spacing:-.04em}
-h1 span{color:var(--gold)}
-.opts{position:absolute;top:850px;left:90px;right:90px;display:flex;flex-direction:column;gap:20px}
+/* posities (y): tag 150-191 | h1 220-614 | welke 630-788 | opties 820-1220 | ask 1250-1314 | bron 1340-1418 | voet 1430-1494 | onderste 300px vrij */
+.tag{position:absolute;top:150px;left:90px;font-size:34px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{position:absolute;top:220px;left:90px;right:90px;font-size:125px;line-height:1.05;color:var(--light);font-weight:800;letter-spacing:-.04em}
+.welke{position:absolute;top:630px;left:90px;right:90px;font-size:150px;line-height:1.05;color:var(--gold);font-weight:800;letter-spacing:-.04em}
+.opts{position:absolute;top:820px;left:90px;right:90px;display:flex;flex-direction:column;gap:20px}
 .opt{display:flex;align-items:center;gap:36px;height:120px;padding:0 40px;background:var(--surface);border:2px solid var(--border);border-radius:8px;font-size:64px;font-weight:700;color:var(--light)}
 .opt i{font-style:normal;width:80px;height:80px;border-radius:50%;border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--gold)}
-.lead{position:absolute;top:1190px;left:90px;right:90px;font-size:100px;line-height:1.05;color:var(--gold);font-weight:800}
-.ask{position:absolute;top:1320px;left:90px;right:90px;font-size:56px;line-height:1.15;color:var(--light);font-weight:600}
-.src{position:absolute;left:90px;right:90px;top:1440px;font-size:28px;line-height:1.4}
-.foot{position:absolute;left:90px;right:90px;top:1540px;display:flex;align-items:center;gap:20px;font-size:34px}
+.ask{position:absolute;top:1250px;left:90px;right:90px;font-size:56px;line-height:64px;color:var(--light);font-weight:600}
+.src{position:absolute;left:90px;right:90px;top:1340px;font-size:28px;line-height:39px}
+.foot{position:absolute;left:90px;right:90px;top:1430px;height:64px;display:flex;align-items:center;gap:20px;font-size:34px}
 .logo{width:64px;height:64px;border-radius:8px;background:var(--gold);color:var(--bg);font-weight:800;font-size:40px;display:flex;align-items:center;justify-content:center}
 .foot .url{margin-left:auto;color:var(--gold)}
 </style></head><body>
-<div class="tag">Weetje · Bibliotheek</div>
-<h1>Welke<br>is een<br><span>peptide?</span></h1>
+<div class="tag">Vraag van de dag · Bibliotheek</div>
+<h1>Eén van<br>deze 3 is<br>een peptide.</h1>
+<div class="welke">Welke?</div>
 <div class="opts">
 <div class="opt"><i>A</i>aspartaam</div>
 <div class="opt"><i>B</i>glucose</div>
 <div class="opt"><i>C</i>cholesterol</div>
 </div>
-<div class="lead">A, B of C?</div>
-<div class="ask">Antwoord in de reacties.</div>
+<div class="ask">Zet je gok in de reacties.</div>
 <div class="src">Bron: overzichtsartikel, Biopolymers 2016 · PubMed 27038223<br>Uitsluitend voor onderzoek.</div>
 <div class="foot"><div class="logo">P</div>PeptideMan<span class="url">peptideman.nl</span></div>
 </body></html>

@@ -2,13 +2,12 @@ kanaal: Pinterest
 pijler: Weetje
 pin-titel: Wat is een peptidebinding?
 pin-link: https://peptideman.nl/kennisbank/?utm_source=pinterest&utm_medium=social&utm_campaign=bibliotheek&utm_content=2026-12-15-pinterest-peptidebinding
-beeldtekst: Peptidebinding. Zo zitten aminozuren aan elkaar. Het ene aminozuur reageert met zijn aminogroep op de zuurgroep van het andere. Zo ontstaat de peptidebinding. Overzichtsartikel over peptidesynthese in het lab.
+beeldtekst: Wat is een peptidebinding? Zo zitten aminozuren aan elkaar. Twee aminozuren koppelen aan elkaar: het uiteinde van de een grijpt in het uiteinde van de ander. Die koppeling heet peptidebinding. Bron: Mäde e.a., 2014 · PubMed 24991269 · overzichtsartikel, geen onderzoek bij mens of dier. Uitsluitend voor onderzoek.
 
 caption: |
-  Een peptidebinding is de verbinding tussen twee aminozuren in een peptide. Volgens een overzichtsartikel over het maken van peptiden in het lab ontstaat die binding doordat de aminogroep van het ene aminozuur reageert met de zuurgroep van het andere.
+  Een peptidebinding is de verbinding tussen twee aminozuren in een peptide. Volgens een overzichtsartikel over peptidesynthese in het lab ontstaat ze doordat de aminogroep (een uiteinde) van het ene aminozuur reageert met de carbonzuurgroep (het andere uiteinde) van het andere.
 
-  Soort bron: overzichtsartikel over chemische synthese; geen onderzoek bij mens of dier.
-  Bron: pubmed.ncbi.nlm.nih.gov/24991269
+  Bron: https://pubmed.ncbi.nlm.nih.gov/24991269/ · overzichtsartikel, geen onderzoek bij mens of dier.
 
   Uitsluitend voor onderzoek.
 
