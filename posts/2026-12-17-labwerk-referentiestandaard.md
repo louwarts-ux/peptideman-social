@@ -19,3 +19,4 @@ beeld: posts/media/2026-12-17-labwerk-referentiestandaard.png
 beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-17-labwerk-referentiestandaard.png
 claimcheck: GOED
 soort-bron: methodeartikel (2023, Pharm Res). Abstract gelezen: peptidekwaliteit wordt met analysetests beoordeeld; veel daarvan steunen op goed gekarakteriseerde referentiestandaarden voor identiteit, zuiverheid en sterkte. Geen studie bij mens of dier. Belangenverklaring: de auteurs zijn aan de USP gelieerd, die referentiestandaarden verkoopt.
+ingepland: 2026-12-17 11:00 (concept)

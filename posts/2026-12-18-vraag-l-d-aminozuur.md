@@ -18,3 +18,4 @@ bron: https://pubmed.ncbi.nlm.nih.gov/38448043/ (Badgujar D, Paritala ST, Matre 
 beeld: posts/media/2026-12-18-vraag-l-d-aminozuur.png
 beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-18-vraag-l-d-aminozuur.png
 claimcheck: GOED
+ingepland: 2026-12-18 11:00 (concept)

@@ -18,3 +18,4 @@ bron: https://pubmed.ncbi.nlm.nih.gov/17031869/ (Andrushchenko VV, Vogel HJ, Pre
 beeld: posts/media/2026-12-14-labwerk-tfa-tegenion.png
 beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-14-labwerk-tfa-tegenion.png
 claimcheck: GOED
+ingepland: 2026-12-14 11:00 (concept)

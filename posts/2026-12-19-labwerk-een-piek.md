@@ -16,4 +16,4 @@ experiment: tijdstip (analist 7 dec): fotopost za 08:00 (19 dec 2026 is een zate
 beeld: posts/media/2026-12-19-labwerk-een-piek.png
 beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-19-labwerk-een-piek.png
 claimcheck: GOED
-ingepland: nog te plannen (concept)
+ingepland: 2026-12-19 08:00 (concept)

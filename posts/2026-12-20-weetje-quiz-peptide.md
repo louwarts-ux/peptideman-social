@@ -17,4 +17,4 @@ experiment: avondfoto met directe vraag aan de kijker ("Zet je gok in de reactie
 beeld: posts/media/2026-12-20-weetje-quiz-peptide.png
 beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-20-weetje-quiz-peptide.png
 claimcheck: GOED
-ingepland: nog te plannen (concept)
+ingepland: 2026-12-20 17:00 (concept)
