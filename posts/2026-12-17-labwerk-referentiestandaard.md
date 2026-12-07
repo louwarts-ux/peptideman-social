@@ -16,6 +16,6 @@ hashtags: #labtest #peptideonderzoek #labwerk #peptideanalyse #PeptideMan
 bron: https://pubmed.ncbi.nlm.nih.gov/36949371/ (McCarthy D e.a., Pharm Res 2023. "Reference Standards to Support Quality of Synthetic Peptide Therapeutics")
 
 beeld: posts/media/2026-12-17-labwerk-referentiestandaard.png
-beeld-url: open
-claimcheck: open
+beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-17-labwerk-referentiestandaard.png
+claimcheck: GOED
 soort-bron: methodeartikel (2023, Pharm Res). Abstract gelezen: peptidekwaliteit wordt met analysetests beoordeeld; veel daarvan steunen op goed gekarakteriseerde referentiestandaarden voor identiteit, zuiverheid en sterkte. Geen studie bij mens of dier. Belangenverklaring: de auteurs zijn aan de USP gelieerd, die referentiestandaarden verkoopt.

@@ -16,5 +16,5 @@ hashtags: #peptidebinding #aminozuren #peptideonderzoek #biochemie #PeptideMan
 bron: https://pubmed.ncbi.nlm.nih.gov/24991269/ (Mäde V, Els-Heindl S, Beck-Sickinger AG. Beilstein J Org Chem 2014;10:1197. "Automated solid-phase peptide synthesis to obtain therapeutic peptides"; overzichtsartikel. Basis: Scheme 1 op de PubMed-pagina: reactie van de aminogroep van het ene aminozuur met de carbonzuurgroep van het andere geeft de peptidebinding.)
 
 beeld: posts/media/2026-12-15-weetje-peptidebinding.png
-beeld-url: open
-claimcheck: open
+beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-15-weetje-peptidebinding.png
+claimcheck: GOED

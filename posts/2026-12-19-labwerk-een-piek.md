@@ -2,10 +2,10 @@ kanaal: TikTok
 pijler: Labwerk
 titel: Eén piek kan twee stoffen zijn
 eerste-beeld: Eén piek op je testrapport kan twee stoffen zijn.
-beeldtekst: Eén piek op je testrapport kan twee stoffen zijn. Op een labrapport wordt elke stof die de detector ziet een piek. Komen twee stoffen op hetzelfde moment uit het apparaat, dan zie je één piek. Een tweede meting die ook het gewicht van de deeltjes bepaalt, kan ze alsnog uit elkaar halen. Algemene kennis uit de chromatografie. Praktijkvoorbeeld: De Spiegeleer e.a., Anal Biochem 2008 · PubMed 18342612 (kwaliteitscontrole van synthetische peptiden met LC en MS; laboratoriumonderzoek, geen studie bij mens of dier). Uitsluitend voor onderzoek.
+beeldtekst: Eén piek op je testrapport kan twee stoffen zijn. Op een labrapport wordt elke stof die de detector ziet een piek. Komen twee stoffen op hetzelfde moment uit het apparaat, dan zie je één piek. Een tweede meting die ook de massa van de moleculen bepaalt, kan ze alsnog uit elkaar halen, als hun massa verschilt. Algemene kennis uit de chromatografie. Praktijkvoorbeeld: De Spiegeleer e.a., Anal Biochem 2008 · PubMed 18342612 (kwaliteitscontrole van synthetische peptiden met LC en MS; laboratoriumonderzoek, geen studie bij mens of dier). Uitsluitend voor onderzoek.
 
 caption: |
-  Twee stoffen, één piek. Dit zie je niet op elk rapport. Link in bio. Uitsluitend voor onderzoek.
+  Twee stoffen, één piek. Zo lees je een chromatogram. Link in bio. Uitsluitend voor onderzoek.
 
 hashtags: #labwerk #HPLC #peptideonderzoek #zuiverheid
 
@@ -14,6 +14,6 @@ soort-bron: laboratoriumonderzoek (kwaliteitscontrole van synthetische peptiden:
 experiment: tijdstip (analist 7 dec): fotopost za 08:00 (19 dec 2026 is een zaterdag), nieuwe inhoud, geen Black Week en bewust zonder vraag of oproep tot reageren. Alleen het tijdstip (08:00) en de nieuwe inhoud verschillen van de avondposts. Vergelijk weergaven, likes en shares met de avondbasis (circa 600 weergaven om 17:00) en met de uitschieter van 14 okt (41.950).
 
 beeld: posts/media/2026-12-19-labwerk-een-piek.png
-beeld-url: open
-claimcheck: open
-ingepland: 2026-12-19 08:00 (nog te plannen als concept)
+beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-19-labwerk-een-piek.png
+claimcheck: GOED
+ingepland: nog te plannen (concept)

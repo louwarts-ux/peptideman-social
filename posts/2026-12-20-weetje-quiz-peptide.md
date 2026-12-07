@@ -15,6 +15,6 @@ soort-bron: overzichtsartikel over scheikundige structuur en conformatie; geen o
 experiment: avondfoto met directe vraag aan de kijker ("Zet je gok in de reacties."). De vraag is de enige inhoudelijke variabele t.o.v. de eerdere avondfoto's. Let op: ook de hook (prikkelende uitspraak met "Welke?" in goud) en de opmaak (opties-blokken, andere indeling) zijn anders dan bij de eerdere avondfoto's (sjabloon posts/media/2026-11-14-labwerk-99-procent.html); een verschil in bereik is dus niet alleen aan de vraag toe te schrijven. Doel: eerste reactie op een foto (nu 0 op 11 posts).
 
 beeld: posts/media/2026-12-20-weetje-quiz-peptide.png
-beeld-url: open
-claimcheck: open
-ingepland: 2026-12-20 17:00 (concept)
+beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-20-weetje-quiz-peptide.png
+claimcheck: GOED
+ingepland: nog te plannen (concept)
