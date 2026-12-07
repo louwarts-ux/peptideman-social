@@ -18,3 +18,4 @@ bron: https://pubmed.ncbi.nlm.nih.gov/24991269/ (Mäde V, Els-Heindl S, Beck-Sic
 beeld: posts/media/2026-12-15-weetje-peptidebinding.png
 beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-15-weetje-peptidebinding.png
 claimcheck: GOED
+ingepland: 2026-12-16 11:00 (concept)
