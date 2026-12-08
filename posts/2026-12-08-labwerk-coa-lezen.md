@@ -15,5 +15,8 @@ soort-bron: methodeartikel (analytische chemie, synthetische peptiden), geen stu
 alt-tekst: Beeld 1: Vijf rode vlaggen op een testrapport. Ken jij ze alle vijf? Een testrapport laat zien wat er is gemeten. Uitsluitend voor onderzoek. | Beeld 2: Vlag 1, geen batchcode. Eén rapport, één batch. Uitsluitend voor onderzoek. | Beeld 3: Vlag 2, geen labnaam of datum. Uitsluitend voor onderzoek. | Beeld 4: Vlag 3, niet bij het lab na te gaan. Uitsluitend voor onderzoek. | Beeld 5: Vlag 4, een andere stofnaam. Staat er een andere stof dan op het etiket, dan hoort het rapport niet bij dit product. Uitsluitend voor onderzoek. | Beeld 6: Vlag 5, een belofte over effect. Een rapport is geen bijsluiter: het laat zien welke stof het is en hoe zuiver, niet wat de stof doet. Volg voor meer uit het lab. Bron (methode): PubMed 26424265. Uitsluitend voor onderzoek.
 
 beeld: posts/media/2026-12-08-labwerk-coa-lezen-1.png t/m -6.png (carrousel, 6 beelden)
-claimcheck: nog te doen (ronde 3 na wijzigingen)
-ingepland: nog niet (concept, wacht op beoordeling David)
+beeld-url: https://peptideman-media-hspj.netlify.app/social/2026-12-08-labwerk-coa-lezen-1.png
+beeld-urls: https://peptideman-media-hspj.netlify.app/social/2026-12-08-labwerk-coa-lezen-1.png https://peptideman-media-hspj.netlify.app/social/2026-12-08-labwerk-coa-lezen-2.png https://peptideman-media-hspj.netlify.app/social/2026-12-08-labwerk-coa-lezen-3.png https://peptideman-media-hspj.netlify.app/social/2026-12-08-labwerk-coa-lezen-4.png https://peptideman-media-hspj.netlify.app/social/2026-12-08-labwerk-coa-lezen-5.png https://peptideman-media-hspj.netlify.app/social/2026-12-08-labwerk-coa-lezen-6.png
+claimcheck: GOED
+eindredactie: GOED (ronde 3, 8 dec 2026; claimcheck ronde 3 ook GOED)
+ingepland: 2026-12-10 10:00 (concept, Metricool-post 459789330; David zet hem zelf op ingepland)
