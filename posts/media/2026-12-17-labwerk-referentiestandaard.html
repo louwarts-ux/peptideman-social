@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><title>Labwerk referentiestandaard</title>
+<style>
+:root{--bg:#0B0B0D;--gold:#C9A227;--text:#B7B1A3;--light:#F5F2EA;--surface:#141417;--border:#3A3A42}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1000px;height:1500px;background:var(--bg)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);position:relative;overflow:hidden}
+.tag{position:absolute;top:80px;left:80px;font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{position:absolute;top:126px;left:80px;right:80px;font-size:70px;line-height:1.05;color:var(--light);font-weight:800;letter-spacing:-.03em}
+h1 span{color:var(--gold);white-space:nowrap}
+.lead{position:absolute;top:372px;left:80px;right:80px;font-size:44px;line-height:1.15;color:var(--light);font-weight:600}
+.lead span{color:var(--gold)}
+.steps{position:absolute;top:510px;left:80px;right:80px;display:flex;flex-direction:column;gap:18px;background:var(--surface);border:2px solid var(--border);border-radius:8px;padding:26px 32px}
+.row{display:flex;align-items:center;gap:24px;font-size:32px;line-height:1.25;color:var(--light)}
+.row b{color:var(--gold)}
+.num{flex:none;width:56px;height:56px;border-radius:8px;background:var(--gold);color:var(--bg);font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center}
+.big{position:absolute;top:930px;left:80px;right:80px;display:flex;align-items:center;gap:36px;background:var(--surface);border:2px solid var(--border);border-radius:8px;padding:28px 36px;font-size:32px;line-height:1.35}
+.big b{color:var(--light)}
+.scale{flex:none;width:180px}
+.plate{width:150px;height:14px;margin:0 auto;border-radius:8px;background:var(--text)}
+.body{margin-top:8px;width:180px;height:110px;border:3px solid var(--text);border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--gold);font-weight:800;font-size:40px}
+.src{position:absolute;left:80px;right:80px;top:1204px;font-size:28px;line-height:1.35}
+.foot{position:absolute;left:80px;right:80px;bottom:64px;display:flex;align-items:center;gap:16px;font-size:24px}
+.logo{width:44px;height:44px;border-radius:8px;background:var(--gold);color:var(--bg);font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center}
+.foot .url{margin-left:auto;color:var(--gold)}
+</style></head><body>
+<div class="tag">Labwerk · Bibliotheek</div>
+<h1>Wat is een<br><span>referentiestandaard</span><br>in een lab?</h1>
+<div class="lead">Een monster waarvan <span>precies bekend is wat erin zit</span></div>
+<div class="steps">
+<div class="row"><div class="num">1</div><div><b>Het lab heeft</b> een monster waarvan precies bekend is wat erin zit</div></div>
+<div class="row"><div class="num">2</div><div><b>Het meet daarna</b> het monster dat getest wordt</div></div>
+<div class="row"><div class="num">3</div><div><b>Door te vergelijken</b> blijkt wat het is, hoe zuiver en hoeveel</div></div>
+</div>
+<div class="big"><div class="scale"><div class="plate"></div><div class="body">500 g</div></div><div>Zoals een <b>keukenweegschaal</b> die je eerst controleert met een bekend gewicht.</div></div>
+<div class="src">Bron: McCarthy e.a., Pharm Res 2023 · PubMed 36949371 · methodeartikel, geen studie bij mens of dier.<br>Uitsluitend voor onderzoek.</div>
+<div class="foot"><div class="logo">P</div>PeptideMan<span class="url">peptideman.nl</span></div>
+</body></html>
