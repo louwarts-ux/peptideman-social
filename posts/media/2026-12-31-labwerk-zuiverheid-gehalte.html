@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><title>Labwerk zuiverheid en gehalte</title>
+<style>
+:root{--bg:#0B0B0D;--gold:#C9A227;--text:#B7B1A3;--light:#F5F2EA;--surface:#141417;--border:#3A3A42}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1000px;height:1500px;background:var(--bg)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);position:relative;overflow:hidden}
+.tag{position:absolute;top:96px;left:80px;font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{position:absolute;top:150px;left:80px;right:80px;font-size:88px;line-height:1;color:var(--light);font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.lead{position:absolute;top:290px;left:80px;right:80px;font-size:48px;line-height:1.15;color:var(--light);font-weight:600}
+.lead span{color:var(--gold)}
+.ex{position:absolute;top:470px;left:80px;right:80px;font-size:30px;font-weight:700;color:var(--light)}
+.ex i{font-style:normal;color:var(--gold)}
+.bar{position:absolute;top:530px;left:80px;width:840px;height:110px;display:flex;border:2px solid var(--border);border-radius:8px;overflow:hidden}
+.bar div{height:100%;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:var(--bg)}
+.b1{width:70%;background:var(--gold)}
+.b2{width:12%;background:var(--text)}
+.b3{width:18%;background:var(--border);color:var(--light)!important}
+.legend{position:absolute;top:670px;left:80px;right:80px}
+.row{display:flex;align-items:center;gap:20px;font-size:32px;line-height:1.2;margin-bottom:22px;color:var(--text)}
+.row b{color:var(--light)}
+.sw{width:36px;height:36px;border-radius:8px;flex:none}
+.cards{position:absolute;top:920px;left:80px;right:80px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:8px;padding:30px 30px;height:310px}
+.card.gold{border-color:var(--gold)}
+.card .k{font-size:24px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.card .n{font-size:88px;font-weight:800;color:var(--light);letter-spacing:-.03em;margin-top:8px;line-height:1}
+.card .d{font-size:30px;line-height:1.25;color:var(--text);margin-top:10px}
+.src{position:absolute;left:80px;right:80px;top:1255px;font-size:26px;line-height:1.4}
+.foot{position:absolute;left:80px;right:80px;bottom:64px;display:flex;align-items:center;gap:16px;font-size:24px}
+.logo{width:44px;height:44px;border-radius:8px;background:var(--gold);color:var(--bg);font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center}
+.foot .url{margin-left:auto;color:var(--gold)}
+</style></head><body>
+<div class="tag">Labwerk · Bibliotheek</div>
+<h1>Zuiver ≠ gehalte</h1>
+<div class="lead">Zuiverheid en <span>gehalte</span> van een peptide zijn twee verschillende cijfers.</div>
+<div class="ex"><i>Verzonnen voorbeeld:</i> 100 delen poeder</div>
+<div class="bar"><div class="b1">70</div><div class="b2">12</div><div class="b3">18</div></div>
+<div class="legend">
+<div class="row"><span class="sw" style="background:#C9A227"></span><span><b>70 delen peptide</b></span></div>
+<div class="row"><span class="sw" style="background:#B7B1A3"></span><span><b>12 delen water</b></span></div>
+<div class="row"><span class="sw" style="background:#3A3A42"></span><span><b>18 delen tegenion</b> (vormt met het peptide een zout)</span></div>
+</div>
+<div class="cards">
+<div class="card gold"><div class="k">Zuiverheid</div><div class="n">99%</div><div class="d">Van alles wat de meting ziet, is 99% het juiste peptide.</div></div>
+<div class="card"><div class="k">Gehalte</div><div class="n">70%</div><div class="d">Van het poeder is 70% peptide. De rest is water en tegenion.</div></div>
+</div>
+<div class="src">Bron (methode): McCarthy D et al., Pharm Res 2023 · PubMed 36949371. Balk en getallen: verzonnen voorbeeld, geen meting.<br>Uitsluitend voor onderzoek.</div>
+<div class="foot"><div class="logo">P</div>PeptideMan<span class="url">peptideman.nl</span></div>
+</body></html>
