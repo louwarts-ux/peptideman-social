@@ -31,13 +31,14 @@ De vaste bedrijfskennis voor alle agents in deze repo. Klopt hier iets niet meer
 - Profielen: website https://peptideman.nl · Instagram https://www.instagram.com/peptideman.nl · Threads https://www.threads.net/@peptideman.nl · Facebook-pagina "peptideman.nl" via deellink https://www.facebook.com/share/1FFsdiU53X/ (de echte gebruikersnaam is nog niet bekend). Let op: facebook.com/PeptideMan is een Maleisisch bedrijf, niet van ons.
 - Open punten (3 nov 2026): de Instagram-categorie staat op "Gezondheid/beauty"; wijzigen naar bijvoorbeeld "Onderwijs". Op Instagram staat een BPC-157-post met Canva-voorbeeldtekst ("Discover the Power of BPC-157", "reallygreatsite.com"); weghalen of vervangen.
 
-## Wat werkt (bijgewerkt door de analist, stand 23 nov 2026)
-Nog weinig data: 6 unieke gepubliceerde TikTok-posts (8 okt t/m 22 nov), reacties overal 0. Pinterest: de analytics geven nog steeds 0 rijen terug (ook op 23 nov), dus nog niets te zeggen. De posts en experimenten van 9 t/m 15 nov staan nog als concept in Metricool en zijn niet gepubliceerd; er is dus niets van gemeten. Behandel dit als werkhypotheses.
-- TikTok-foto's haalden meer bereik dan video's (41.949, 1.744 en 664 weergaven tegenover 248 en 228; n=5, hint). De Black Week-foto van 20 nov (17:12) haalde 1.744 weergaven en 1 like. Of het tijdstip (08:00 tegenover 17:00) iets uitmaakt is nog niet getoetst.
-- TikTok: de fotopost "Welkom bij PeptideMan" (14 okt) haalde 41.945 weergaven, 19 likes, 2 shares, 0 reacties. Eén uitschieter met lage betrokkenheid (0,05% likes); oorzaak onbekend. De carrousel "Wat zijn peptides?" haalde 8 en 6 weergaven: twee keer dezelfde post geplaatst (22 en 25 okt). Video's: 244 weergaven en 5 likes (8 okt, geen caption) en 223 weergaven en 0 likes (30 okt, productpost Retatrutide).
-- Plaats nooit twee keer dezelfde post op TikTok; TikTok drukt dubbele inhoud weg (2 posts, 8 en 6 weergaven). Er staat nog een derde plaatsing in de planner (21 nov); schrappen.
-- Een productpost met productnaam en werkingsmechanisme haalde geen likes (n=1) en zit dicht tegen de regels aan; houd TikTok educatief.
-- Pinterest: twee Bibliotheek-pins (TB-500 en GHK-Cu profiel) faalden met "400 Invalid request", vermoedelijk door te lange beschrijving (nog niet bevestigd). Hou beschrijvingen kort.
+## Wat werkt (bijgewerkt door de analist, stand 28 dec 2026)
+Nog weinig data: 17 TikTok-rijen (8 okt t/m 15 dec), reacties overal 0. Pinterest: de analytics geven nog steeds 0 rijen terug (ook op 28 dec), dus nog niets te zeggen. Behandel dit als werkhypotheses.
+- TikTok-foto's haalden meer bereik dan video's: 7 foto's (591 tot 41.950 weergaven) tegenover 7 video's (182 tot 250). Hint, n=14; onderwerp en tijdstip verschillen.
+- De fotopost "Welkom bij PeptideMan" (14 okt, 08:03) haalde 41.950 weergaven, 19 likes, 2 shares, 0 reacties: één uitschieter, oorzaak onbekend. Alle foto's daarna stonden om 17:00 en haalden 591 tot 1.761 weergaven. Of 08:00 iets uitmaakt is nog niet getoetst (eerste toets: concept 2 jan 08:00).
+- De vijf video's "wat zegt het onderzoek echt" (7 t/m 15 dec) haalden 182 tot 233 weergaven en 0 tot 2 likes, ook mét een vraag in de caption: een vraag alleen in de caption lokt geen reacties uit. Volgende toets: een quizvraag (A, B of C) op het beeld zelf.
+- Plaats nooit twee keer dezelfde post op TikTok; de dubbele carrousel haalde 11 en 10 weergaven.
+- Houd TikTok educatief; een productpost met productnaam en werkingsmechanisme (30 okt) haalde 0 likes en zit dicht tegen de regels aan.
+- Pinterest: twee Bibliotheek-pins (TB-500 en GHK-Cu profiel) faalden met "400 Invalid request", vermoedelijk door te lange beschrijving (nog niet bevestigd). Hou beschrijvingen kort (onder 500 tekens).
 - Links in een TikTok-caption zijn niet klikbaar; laat ze weg (zet "link in bio").
 
 ## Per kanaal
