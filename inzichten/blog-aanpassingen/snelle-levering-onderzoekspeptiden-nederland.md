@@ -24,7 +24,7 @@ Titel, H1, disclaimers, de opslaguitleg, de juridische sectie en de bron blijven
 
 **Nieuw:**
 
-> Peptiden gaan vanuit Nederland op transport met PostNL of DHL. Verzending kost €6,95 per bestelling en is gratis vanaf €150.
+> Peptiden gaan vanuit Nederland op transport met PostNL of DHL. Verzending kost €6,95 per bestelling en is gratis vanaf €75.
 
 **2b. Oud** (sectie "Verpakking en transport"):
 
